@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+</head>
+<body>
+    <div class="h-screen w-screen flex flex-col  justify-center items-center bg-orange-200">
+        <div>
+            <p></p>
+        </div>
+        <div class="bg-gray-900 p-4 w-64 h-12 rounded flex items-center justify-center">
+            <p id="display" class="text-white text-xl"></p>
+        </div>
+        <div class="flex flex-col justify-evenly text-2xl space-y-3 w-64 bg-gray-700">
+            <div class="flex space-x-3 w-full">
+                <button data-val="+" class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">+</button>
+                <button data-val="7" class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">7</button>
+                <button data-val="8" class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">8</button>
+                <button data-val="9" class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">9</button>
+            </div>
+            <div class="flex space-x-4">
+                <button data-val="-" class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">-</button>
+                <button data-val="4" class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">4</button>
+                <button data-val="5" class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">5</button>
+                <button data-val="6" class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">6</button>
+            </div>
+            <div class="flex space-x-4">
+                <button data-val="*" class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">*</button>
+                <button data-val="1" class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">1</button>
+                <button data-val="2" class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">2</button>
+                <button data-val="3" class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">3</button>
+            </div>
+            <div class="flex space-x-4">
+                <button data-val="/" class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">/</button>
+                <button data-val="0" class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">0</button>
+                <button data-val="." class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">.</button>
+                <button data-val="=" class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">=</button>
+            </div>
+            <div>
+                <button data-val="C" class="bg-[#FF9500] w-14 h-14 flex justify-center items-center rounded-3xl text-xl shadow hover:bg-gray-300">C</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        const display=document.querySelector("#display");
+        
+        function appendDisplay(input){
+            display.innerText=display.innerText+input;
+        }
+
+        document.querySelectorAll('button').forEach((button)=>{
+            const key=button.dataset.val;
+            if(key==="="){
+                button.addEventListener('click',()=>{
+                    try{
+                        // display.innerText=eval(display.innerText.trim());
+                        display.innerText = math.evaluate(display.innerText);
+                    }
+                    catch{
+                        display.innerText="ERROR";
+                    }
+                });
+            }
+            else if(key==="C"){
+                button.addEventListener('click',()=>{
+                    display.innerText="";
+                })
+            }
+            else{
+                button.addEventListener('click',()=>{
+                    appendDisplay(key);
+                });
+            }
+        });
+
+        document.addEventListener("keydown",(event)=>{
+            const key=event.key;
+            if("1234567890+-/*.".includes(key)){
+                appendDisplay(key);
+            }
+            else if(key=="Enter"){
+                    try{
+                        // display.innerText=eval(display.innerText.trim());
+                        display.innerText = math.evaluate(display.innerText);
+                    }
+                    catch{
+                        display.innerText="ERROR";
+                    }
+            }
+            else if(key=="Backspace"){
+                display.innerText = display.innerText.slice(0, -1);
+            }
+            else if(key=="Escape"){
+                display.innerText="";
+            }
+        });
+    </script>
+</body>
+</html>
